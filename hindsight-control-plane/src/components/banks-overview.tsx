@@ -442,9 +442,9 @@ export function BanksOverview() {
                 {progress?.finished && progress.failures.length > 0 ? (
                   <>
                     <p>{t("bulkDeleteFailures")}</p>
-                    <ul className="max-h-48 space-y-1 overflow-y-auto rounded-md bg-muted/40 p-2 font-mono text-xs">
+                    <ul className="max-h-48 min-w-0 space-y-1 overflow-y-auto rounded-md bg-muted/40 p-2 font-mono text-xs">
                       {progress.failures.map((failure) => (
-                        <li key={failure.bankId}>
+                        <li key={failure.bankId} className="min-w-0 break-all">
                           <span className="text-foreground">{failure.bankId}</span> —{" "}
                           {failure.message}
                         </li>
@@ -454,9 +454,13 @@ export function BanksOverview() {
                 ) : (
                   <>
                     <p>{t("bulkDeletePrompt")}</p>
-                    <ul className="max-h-48 space-y-1 overflow-y-auto rounded-md bg-muted/40 p-2 font-mono text-xs">
+                    <ul className="max-h-48 min-w-0 space-y-1 overflow-y-auto rounded-md bg-muted/40 p-2 font-mono text-xs">
                       {selectedBanks.slice(0, CONFIRM_LIST_LIMIT).map((bank) => (
-                        <li key={bank.bank_id} className="truncate text-foreground">
+                        <li
+                          key={bank.bank_id}
+                          className="min-w-0 truncate break-all text-foreground"
+                          title={bank.bank_id}
+                        >
                           {bank.bank_id}
                         </li>
                       ))}
